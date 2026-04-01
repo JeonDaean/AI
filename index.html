@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Dashboard - Antigravity</title>
+    <!-- Pretendard Font for premium Korean typography -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Orbs -->
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header glass-panel fade-in slide-down">
+            <div class="header-left">
+                <h1>🚀 Morning Dashboard</h1>
+                <p class="subtitle">대안님, 좋은 아침입니다. 활기찬 하루 되세요!</p>
+            </div>
+            <div class="header-right">
+                <div class="badge date-badge">
+                    <span class="material-icons-round">calendar_today</span>
+                    2026.04.01 (수)
+                </div>
+                <div class="badge location-badge">
+                    <span class="material-icons-round">place</span>
+                    경기도 안산시
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Weather Widget -->
+            <section class="widget glass-panel weather-widget fade-in slide-up" style="animation-delay: 0.1s;">
+                <h2 class="widget-title"><span class="material-icons-round">wb_sunny</span> 오늘의 날씨</h2>
+                <div class="weather-content">
+                    <div class="weather-main">
+                        <div class="weather-icon">☀️</div>
+                        <div class="weather-temp">12<span>℃</span></div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">상태</span>
+                            <span class="value">맑음 <span class="dim-text">(일교차 주의)</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">기온</span>
+                            <span class="value">최저 8℃ <span class="divider">/</span> 최고 21℃</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">미세먼지</span>
+                            <span class="value dust-good">좋음</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert-box gradient-border">
+                    <span class="material-icons-round icon-glow">info</span>
+                    <p>"대안님, 낮에는 기온이 크게 오르니 가벼운 겉옷을 준비하세요."</p>
+                </div>
+            </section>
+
+            <!-- Economy Widget -->
+            <section class="widget glass-panel economy-widget fade-in slide-up" style="animation-delay: 0.2s;">
+                <h2 class="widget-title"><span class="material-icons-round">trending_up</span> 경제 지표</h2>
+                
+                <h3 class="sub-title">국내외 주요 증시</h3>
+                <div class="economy-grid">
+                    <div class="stat-card up">
+                        <span class="stat-name">KOSPI</span>
+                        <span class="stat-value">2,580.45</span>
+                        <span class="stat-change">+0.45% ▲</span>
+                    </div>
+                    <div class="stat-card down">
+                        <span class="stat-name">NASDAQ</span>
+                        <span class="stat-value">16,340.10</span>
+                        <span class="stat-change">-0.12% ▼</span>
+                    </div>
+                    <div class="stat-card up">
+                        <span class="stat-name">S&P 500</span>
+                        <span class="stat-value">5,210.30</span>
+                        <span class="stat-change">+0.08% ▲</span>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3 class="sub-title">환율 및 금리</h3>
+                <div class="economy-grid dual">
+                    <div class="stat-card down">
+                        <span class="stat-name">USD/KRW</span>
+                        <span class="stat-value">1,345.50원</span>
+                        <span class="stat-change">-2.50원 ▼</span>
+                    </div>
+                    <div class="stat-card up">
+                        <span class="stat-name">국고채 3년물</span>
+                        <span class="stat-value">3.42%</span>
+                        <span class="stat-change">+0.01% ▲</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Focus Widget -->
+            <section class="widget glass-panel focus-widget fade-in slide-up" style="animation-delay: 0.3s;">
+                <h2 class="widget-title"><span class="material-icons-round">task_alt</span> 오늘의 집중 포인트</h2>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>성우전자 영상사업부 오전 주간 회의 참석</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox"></div>
+                        <span>주요 경제 지표 변동에 따른 관심 종목 모니터링</span>
+                    </li>
+                    <li class="task-item highlight-task">
+                        <div class="checkbox"></div>
+                        <span>건강 관리: 충분한 수분 섭취 및 가벼운 스트레칭</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Calendar & Agenda Widget -->
+            <section class="widget glass-panel calendar-widget fade-in slide-up" style="animation-delay: 0.4s;">
+                <h2 class="widget-title"><span class="material-icons-round">event_note</span> 2026년 4월 일정</h2>
+                
+                <div class="calendar-layout">
+                    <div class="calendar-wrapper">
+                        <div class="calendar-grid">
+                            <div class="day-name sunday">일</div>
+                            <div class="day-name">월</div>
+                            <div class="day-name">화</div>
+                            <div class="day-name">수</div>
+                            <div class="day-name">목</div>
+                            <div class="day-name">금</div>
+                            <div class="day-name saturday">토</div>
+                            
+                            <!-- Week 1 -->
+                            <div class="day empty"></div><div class="day empty"></div><div class="day empty"></div>
+                            <div class="day today">1</div><div class="day">2</div><div class="day">3</div><div class="day saturday">4</div>
+                            
+                            <!-- Week 2 -->
+                            <div class="day sunday">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day saturday">11</div>
+                            
+                            <!-- Week 3 -->
+                            <div class="day sunday">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day saturday">18</div>
+                            
+                            <!-- Week 4 -->
+                            <div class="day sunday">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day saturday">25</div>
+                            
+                            <!-- Week 5 -->
+                            <div class="day sunday">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day empty"></div><div class="day empty"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="memo-section">
+                        <h3 class="sub-title"><span class="material-icons-round">push_pin</span> 이번 달 주요 메모</h3>
+                        <ul class="memo-list">
+                            <li>4월 초 영상사업부 분기 실적 보고 준비</li>
+                            <li>자녀 학교 상담 일정 체크</li>
+                            <li>주식 포트폴리오 월간 리밸런싱</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

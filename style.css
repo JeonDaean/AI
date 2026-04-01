@@ -1,0 +1,539 @@
+:root {
+    --bg-color: #f5f7f9;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --accent-color: #2563eb;
+    --accent-glow: rgba(37, 99, 235, 0.4);
+    
+    --color-up: #ef4444; 
+    --color-up-bg: rgba(239, 68, 68, 0.05);
+    --color-down: #3b82f6; 
+    --color-down-bg: rgba(59, 130, 246, 0.05);
+    
+    --orb-1: #93c5fd;
+    --orb-2: #f9a8d4;
+    --orb-3: #5eead4;
+    
+    --font-main: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* Background animated orbs for premium feel */
+.background-orbs {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #eef2ff;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.6;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.orb-1 {
+    width: 600px; height: 600px;
+    background: var(--orb-1);
+    top: -100px; left: -100px;
+}
+
+.orb-2 {
+    width: 500px; height: 500px;
+    background: var(--orb-2);
+    bottom: -100px; right: -50px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px; height: 400px;
+    background: var(--orb-3);
+    top: 40%; left: 30%;
+    animation-delay: -10s;
+    opacity: 0.5;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 30px) scale(1.1); }
+}
+
+/* Base Layout */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.header-left h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-left .subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.header-right {
+    display: flex;
+    gap: 1rem;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.badge .material-icons-round {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+}
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 1.5rem;
+    grid-template-areas: 
+        "weather    economy     focus"
+        "calendar   calendar    calendar";
+}
+
+.widget {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+}
+
+.widget:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+}
+
+.weather-widget { grid-area: weather; }
+.economy-widget { grid-area: economy; }
+.focus-widget   { grid-area: focus; }
+.calendar-widget{ grid-area: calendar; }
+
+.widget-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: var(--text-primary);
+}
+
+.widget-title .material-icons-round {
+    color: var(--accent-color);
+    font-size: 1.3rem;
+}
+
+/* 1. Weather Widget */
+.weather-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.weather-main {
+    text-align: center;
+}
+
+.weather-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 4px 8px rgba(250, 204, 21, 0.4));
+}
+
+.weather-temp {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.weather-temp span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.weather-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+    padding-bottom: 0.4rem;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item .label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.detail-item .value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dim-text { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
+.divider { color: var(--text-muted); margin: 0 4px; }
+.dust-good { color: #059669; font-weight: 700; background: rgba(16, 185, 129, 0.15); padding: 2px 8px; border-radius: 6px; }
+
+.alert-box {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.2rem;
+    background: linear-gradient(145deg, rgba(239, 246, 255, 0.8), rgba(219, 234, 254, 0.4));
+    border-radius: 12px;
+    border: 1px solid rgba(191, 219, 254, 1);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1e3a8a;
+}
+
+.icon-glow {
+    color: #2563eb;
+    text-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+}
+
+/* 2. Economy Widget */
+.sub-title {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.economy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.economy-grid.dual {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.stat-name {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.stat-value {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.2rem;
+    color: var(--text-primary);
+}
+
+.stat-change {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.stat-card.up .stat-change { color: var(--color-up); }
+.stat-card.down .stat-change { color: var(--color-down); }
+.stat-card.up { background: linear-gradient(180deg, rgba(255,255,255,0.7), var(--color-up-bg)); border-bottom-color: rgba(239, 68, 68, 0.4); }
+.stat-card.down { background: linear-gradient(180deg, rgba(255,255,255,0.7), var(--color-down-bg)); border-bottom-color: rgba(59, 130, 246, 0.4); }
+
+.section-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.06);
+    margin: 1.2rem 0;
+}
+
+/* 3. Work Focus Widget */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1rem;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.task-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--accent-color);
+    transform: translateX(4px);
+}
+
+.task-item.highlight-task {
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.8), rgba(255, 255, 255, 0.9));
+    border: 1px solid rgba(52, 211, 153, 0.5);
+}
+
+.checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #cbd5e1;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    background: white;
+}
+
+.task-item:hover .checkbox {
+    border-color: var(--accent-color);
+}
+
+.task-item span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 4. Calendar Widget */
+.calendar-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.day-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    padding-bottom: 0.5rem;
+}
+
+.day-name.sunday { color: #ef4444; }
+.day-name.saturday { color: #3b82f6; }
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.day:not(.empty):hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.day.empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+}
+
+.day.sunday:not(.empty) { color: #ef4444; }
+.day.saturday:not(.empty) { color: #3b82f6; }
+
+.day.today {
+    background: var(--accent-color);
+    color: white;
+    font-weight: 800;
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.memo-section {
+    padding-left: 1.5rem;
+    border-left: 2px dashed rgba(0, 0, 0, 0.06);
+}
+
+.memo-section .sub-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #d97706;
+    font-size: 1.05rem;
+}
+
+.memo-section .sub-title .material-icons-round {
+    font-size: 1.2rem;
+}
+
+.memo-list {
+    padding-left: 1.2rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.memo-list li::marker {
+    color: #f59e0b;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.slide-down {
+    transform: translateY(-20px);
+    animation: slideDown 0.8s ease-out forwards;
+}
+
+.slide-up {
+    transform: translateY(20px);
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas: 
+            "weather    economy"
+            "focus      focus"
+            "calendar   calendar";
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "weather"
+            "economy"
+            "focus"
+            "calendar";
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .memo-section {
+        padding-left: 0;
+        border-left: none;
+        border-top: 2px dashed rgba(0, 0, 0, 0.05);
+        padding-top: 1.5rem;
+    }
+}
